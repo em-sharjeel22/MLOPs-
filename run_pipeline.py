@@ -28,7 +28,7 @@ def main():
         fn()
 
     print("\n" + "=" * 60)
-    print("✓ Data pipeline complete. Outputs in data_and_model/")
+    print("Data pipeline complete. Outputs in data_and_model/")
     print("=" * 60)
 
 

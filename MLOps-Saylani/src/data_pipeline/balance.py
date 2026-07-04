@@ -3,11 +3,7 @@ import pandas as pd
 import yaml
 from imblearn.over_sampling import SMOTE
 from sklearn.model_selection import train_test_split
-ROOT = Path(__file__).resolve().parents[2]  # goes up to MLOps-Saylani/
-# PARAMS = yaml.safe_load(open(ROOT / "params.yaml"))
-PARAMS = yaml.safe_load(
-    open(ROOT / "params.yaml")
-)
+PARAMS        = yaml.safe_load(open("params.yaml"))
 FEATURES_PATH = Path(PARAMS["data"]["features_path"])
 PROCESSED_DIR = Path(PARAMS["data"]["processed_dir"])
 
@@ -38,7 +34,7 @@ def balance():
     # ── SMOTE on train only ──────────────────────────────────────────────────
     smote = SMOTE(k_neighbors=SMOTE_K, random_state=RANDOM_STATE)
     X_train_bal, y_train_bal = smote.fit_resample(X_train, y_train)
-    print(f"[balance] After SMOTE — Train: {len(X_train_bal)}  "
+    print(f"[balance] After SMOTE - Train: {len(X_train_bal)}  "
           f"Class dist:\n{pd.Series(y_train_bal).value_counts().to_string()}")
 
     # ── Save ────────────────────────────────────────────────────────────────
@@ -47,7 +43,7 @@ def balance():
     X_test.to_csv(PROCESSED_DIR / "X_test.csv", index=False)
     y_test.to_csv(PROCESSED_DIR / "y_test.csv", index=False)
 
-    print(f"[balance] ✓ Balanced datasets saved to {PROCESSED_DIR}")
+    print(f"[balance] Balanced datasets saved to {PROCESSED_DIR}")
 
 
 if __name__ == "__main__":

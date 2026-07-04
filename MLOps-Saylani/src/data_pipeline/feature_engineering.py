@@ -2,11 +2,7 @@ import numpy as np
 from pathlib import Path
 import pandas as pd
 import yaml
-ROOT = Path(__file__).resolve().parents[2]  # goes up to MLOps-Saylani/
-# PARAMS = yaml.safe_load(open(ROOT / "params.yaml"))
-PARAMS = yaml.safe_load(
-    open(ROOT / "params.yaml")
-)
+PARAMS        = yaml.safe_load(open("params.yaml"))
 CLEANED_PATH  = Path(PARAMS["data"]["cleaned_path"])
 FEATURES_PATH = Path(PARAMS["data"]["features_path"])
 
@@ -43,7 +39,7 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def encode(df: pd.DataFrame) -> pd.DataFrame:
-    cat_cols = df.select_dtypes(include=["object"]).columns.tolist()
+    cat_cols = df.select_dtypes(include=["object", "str"]).columns.tolist()
     # Remove target if it somehow ended up as object
     cat_cols = [c for c in cat_cols if c != "y"]
 
@@ -62,7 +58,7 @@ def engineer():
     df = encode(df)
 
     df.to_csv(FEATURES_PATH, index=False)
-    print(f"[engineer] ✓ Saved feature-engineered data to {FEATURES_PATH}  shape={df.shape}")
+    print(f"[engineer] Saved feature-engineered data to {FEATURES_PATH}  shape={df.shape}")
     print(f"[engineer]   Columns ({len(df.columns)}): {df.columns.tolist()}")
 
 

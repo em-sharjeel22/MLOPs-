@@ -1,11 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import yaml
-ROOT = Path(__file__).resolve().parents[2]  # goes up to MLOps-Saylani/
-# PARAMS = yaml.safe_load(open(ROOT / "params.yaml"))
-PARAMS = yaml.safe_load(
-    open(ROOT / "params.yaml")
-)
+PARAMS  = yaml.safe_load(open("params.yaml"))
 RAW_PATH     = Path(PARAMS["data"]["raw_path"])
 CLEANED_PATH = Path(PARAMS["data"]["cleaned_path"])
 SEP          = PARAMS["data"].get("sep", ";")
@@ -70,7 +66,7 @@ def clean():
     df = df.reset_index(drop=True)
 
     df.to_csv(CLEANED_PATH, index=False)
-    print(f"[clean] ✓ Saved cleaned data to {CLEANED_PATH}  shape={df.shape}")
+    print(f"[clean] Saved cleaned data to {CLEANED_PATH}  shape={df.shape}")
 
 
 if __name__ == "__main__":

@@ -37,9 +37,8 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     print(f"[engineer]   prev_success dist:     {df['prev_success'].value_counts().to_dict()}")
     return df
 
-
 def encode(df: pd.DataFrame) -> pd.DataFrame:
-    cat_cols = df.select_dtypes(include=["object", "str"]).columns.tolist()
+    cat_cols = df.select_dtypes(include=["object"]).columns.tolist()
     # Remove target if it somehow ended up as object
     cat_cols = [c for c in cat_cols if c != "y"]
 
@@ -58,7 +57,7 @@ def engineer():
     df = encode(df)
 
     df.to_csv(FEATURES_PATH, index=False)
-    print(f"[engineer] ✓ Saved feature-engineered data to {FEATURES_PATH}  shape={df.shape}")
+    print(f"[engineer] Saved feature-engineered data to {FEATURES_PATH}  shape={df.shape}")
     print(f"[engineer]   Columns ({len(df.columns)}): {df.columns.tolist()}")
 
 
